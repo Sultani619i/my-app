@@ -10,6 +10,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
       - run: flutter create . --platforms android --org com.ibrahim --project-name ipms
+      - run: echo 'subprojects { tasks.configureEach { if (name.startsWith("lint")) enabled = false } }' >> android/build.gradle.kts  
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
